@@ -1,58 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sertifikasi Siswa
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Antarmuka web untuk program sertifikasi kompetensi siswa: peserta dapat mendaftar, memantau status verifikasi, dan melihat skema yang diikuti; admin dapat mengelola peserta dan skema sertifikasi.
 
-## About Laravel
+Halaman utama dibangun ulang sebagai SPA React bergaya modern-minimal di atas Laravel, dengan data contoh yang disimpan di browser (tanpa backend autentikasi/database untuk alur SPA).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Landing** — hero, alur sertifikasi, katalog skema dengan modal detail, tanya jawab, dan ajakan mendaftar.
+- **Masuk & Daftar** — login/registrasi akun di browser, termasuk akses cepat sebagai Admin atau Peserta.
+- **Ringkasan Admin** — statistik peserta, grafik tren pendaftaran, sebaran skema, dan aktivitas terbaru.
+- **Ringkasan Peserta** — status verifikasi, timeline proses, kelengkapan data diri, dan pratinjau sertifikat digital.
+- **Kelola Peserta (Admin)** — tambah, edit, hapus, cari, filter skema/status, urutkan, paginasi, drawer detail, dan ekspor CSV.
+- **Kelola Skema (Admin)** — tambah, edit, hapus (skema yang masih dipakai peserta tidak dapat dihapus), filter kategori, dan modal detail.
+- **Profil** — perbarui nama, email, dan data peserta; perubahan langsung tercermin di seluruh panel.
+- **Lainnya** — notifikasi dengan tandai dibaca, beralih tampilan peserta/admin, drawer navigasi mobile, toast, dan halaman 404.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Akun Contoh
 
-## Learning Laravel
+| Peran | Email | Kata sandi |
+| --- | --- | --- |
+| Admin | `admin@sertifikasi.sch.id` | `sertifikasi2026` |
+| Peserta | `raka.pratama@siswa.sch.id` | `sertifikasi2026` |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Tombol **Admin** dan **Peserta** di halaman masuk dapat dipakai untuk masuk cepat tanpa mengetik kredensial. Data contoh (6 skema, 24 peserta, notifikasi) tersimpan di `localStorage` browser; hapus `sertifikasi-siswa.store.v1` dan `sertifikasi-siswa.session.v1` dari localStorage untuk mengembalikan data ke kondisi awal.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Laravel 13 (PHP)
+- React 19, React Router 7, Tailwind CSS 4, Lucide Icons
+- Vite 8 (`@vitejs/plugin-react`, `laravel-vite-plugin`)
+- Font Instrument Sans & Instrument Serif
 
-## Agentic Development
+## Menjalankan
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Prasyarat: PHP 8.3+, Composer, Node.js, dan npm.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka `http://127.0.0.1:8000`.
 
-## Contributing
+Untuk pengembangan frontend dengan hot reload, jalankan `npm run dev` di terminal terpisah. Jika MySQL lokal tidak aktif, jalankan server dengan driver file/sqlite agar sesi Laravel tidak gagal:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```powershell
+$env:SESSION_DRIVER='file'; $env:CACHE_STORE='array'; $env:DB_CONNECTION='sqlite'; php artisan serve
+```
 
-## Code of Conduct
+## Struktur Singkat
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```
+resources/js/
+├── app.jsx                  # Entry React (createRoot)
+├── AppRouter.jsx            # Rute SPA + proteksi halaman panel
+├── context/AppContext.jsx   # State, autentikasi, dan persistensi localStorage
+├── data/seed.js             # Data contoh (akun, skema, peserta, notifikasi)
+├── lib/                     # Utilitas (format tanggal, CSV, unduh berkas, hook)
+├── components/              # AppShell, modal, drawer, toast, komponen UI
+└── pages/                   # Landing, AuthPage, Dashboard, Participants, Schemes, Profile, NotFound
+resources/views/app.blade.php  # Shell HTML untuk SPA
+routes/web.php                 # "/" -> shell SPA + fallback rute React
+```
 
-## Security Vulnerabilities
+## Rute SPA
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Rute | Halaman |
+| --- | --- |
+| `/` | Landing |
+| `/masuk` | Masuk |
+| `/daftar` | Daftar akun peserta |
+| `/panel` | Ringkasan (admin atau peserta) |
+| `/panel/peserta` | Kelola peserta (admin) — mendukung `?tambah=1`, `?detail=ID`, `?skema=ID` |
+| `/panel/skema` | Katalog & kelola skema |
+| `/panel/profil` | Profil |
+| `/keluar` | Keluar dari akun |
+| lainnya | Halaman 404 |
 
-## License
+Rute `/panel/*` memerlukan sesi masuk. Rute Laravel lama (`/login`, `/register`, `/dashboard`, resource `peserta` dan `skema`) tetap dipertahankan, namun navigasi aplikasi memakai rute React di atas.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Build & Uji
+
+```bash
+npm run build      # build aset produksi ke public/build
+php artisan test   # menjalankan test Laravel
+```
+
+> Catatan: `vite.config.js` memakai `build.rolldownOptions.preserveEntrySignatures: 'strict'` untuk menghindari bug tree-shaking Rolldown/Vite 8 yang menghapus graph entry React.

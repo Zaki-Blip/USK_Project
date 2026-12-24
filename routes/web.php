@@ -6,8 +6,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PesertaController;
 use App\Http\Controllers\SkemaController;
 
-// Halaman Awal (publik)
-Route::view('/', 'halamanAwal')->name('halamanAwal');
+// Halaman Awal (publik) — antarmuka React
+Route::view('/', 'app')->name('halamanAwal');
 
 // Area Guest (belum login)
 Route::middleware('guest')->group(function () {
@@ -37,3 +37,6 @@ Route::middleware('auth')->group(function () {
         ->parameters(['peserta' => 'peserta'])
         ->only(['index', 'show', 'create', 'store', 'edit', 'update']);
 });
+
+// Rute antarmuka React (landing, masuk/daftar, dan area panel)
+Route::view('/{any?}', 'app')->where('any', '.*');
