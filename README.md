@@ -4,6 +4,20 @@ Antarmuka web untuk program sertifikasi kompetensi siswa: peserta dapat mendafta
 
 Halaman utama dibangun ulang sebagai SPA React bergaya modern-minimal di atas Laravel, dengan data contoh yang disimpan di browser (tanpa backend autentikasi/database untuk alur SPA).
 
+## Pratinjau
+
+| Beranda | Masuk |
+| --- | --- |
+| ![Beranda](docs/screenshots/beranda.png) | ![Halaman masuk](docs/screenshots/masuk.png) |
+
+| Ringkasan Admin | Ringkasan Peserta |
+| --- | --- |
+| ![Ringkasan admin](docs/screenshots/dashboard-admin.png) | ![Ringkasan peserta](docs/screenshots/dashboard-peserta.png) |
+
+| Kelola Peserta | Kelola Skema |
+| --- | --- |
+| ![Kelola peserta](docs/screenshots/kelola-peserta.png) | ![Kelola skema](docs/screenshots/kelola-skema.png) |
+
 ## Fitur
 
 - **Landing** — hero, alur sertifikasi, katalog skema dengan modal detail, tanya jawab, dan ajakan mendaftar.
